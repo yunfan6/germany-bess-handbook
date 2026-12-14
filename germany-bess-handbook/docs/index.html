@@ -1,0 +1,1337 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>德国储能并网技术知识库</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#182b3c}a{color:#185b95;text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 25px;background:#142b40;color:white;box-shadow:0 2px 8px #0002}header strong{white-space:nowrap}input[type=search]{width:min(560px,100%);border:1px solid #7291ae;border-radius:8px;padding:9px 13px;font:inherit;background:#fff;color:#182b3c}button{font:inherit;border:1px solid #b8c5d2;background:#fff;color:#183049;border-radius:7px;padding:6px 12px;cursor:pointer}aside{width:260px;position:fixed;top:69px;bottom:0;overflow:auto;background:white;border-right:1px solid #dce5ed;padding:20px 14px}aside a{display:block;color:#304961;padding:6px 10px;border-radius:6px;font-size:14px}aside a:hover{background:#e8f1fa;text-decoration:none}aside a span{color:#758a9b;font-variant-numeric:tabular-nums;margin-right:5px}main{margin-left:260px;max-width:1260px;padding:30px 36px 80px}article,.hero,#results{background:white;border:1px solid #dce5ed;border-radius:12px;padding:28px 32px;margin:0 0 22px;overflow-wrap:anywhere}h1{font-size:29px;line-height:1.35;margin:5px 0 18px;letter-spacing:-.03em}h2{font-size:21px;margin:32px 0 10px;border-bottom:1px solid #e1e8ef;padding-bottom:7px}p,li{max-width:90ch}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;color:#527691}.subnav{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;border-left:3px solid #aac6dc;padding:8px 12px;background:#f4f8fc}table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e1e8ef}th{background:#e9f1f8;color:#203e58}tr:nth-child(even) td{background:#f8fafc}img{max-width:100%;height:auto}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.quick a{padding:12px;border:1px solid #dce5ed;border-radius:8px;font-weight:600;background:#f6f9fc}.note{font-size:13px;color:#527080}.result{padding:10px 0;border-bottom:1px solid #e1e8ef}.result p{margin:3px 0;font-size:14px;color:#526578}mark{background:#fce5a4}#count{font-size:13px;color:#c5d6e5;white-space:nowrap}#navtoggle{display:none}html[data-theme=dark] body{background:#101b25;color:#e3edf6}html[data-theme=dark] article,html[data-theme=dark] .hero,html[data-theme=dark] aside,html[data-theme=dark] #results{background:#192b39;border-color:#374e62}html[data-theme=dark] a{color:#91c9ff}html[data-theme=dark] th,html[data-theme=dark] .subnav,html[data-theme=dark] .quick a{background:#263e51;color:#e3edf6}html[data-theme=dark] tr:nth-child(even) td{background:#203343}html[data-theme=dark] td,html[data-theme=dark] h2{border-color:#374e62}html[data-theme=dark] .note,html[data-theme=dark] .eyebrow,html[data-theme=dark] .result p{color:#b6cadd}@media(max-width:850px){aside{display:none;z-index:4;width:260px;top:65px;box-shadow:0 8px 20px #0003}aside.open{display:block}main{margin:0;padding:16px}article,.hero,#results{padding:18px}header{padding:10px;gap:8px}header strong,#count{display:none}#navtoggle{display:inline-block}table{display:block;overflow:auto}}@media print{header,aside,.subnav,#results{display:none!important}main{margin:0;padding:0;max-width:none}article,.hero{border:0;break-before:page;margin:0;padding:0}body{background:white;color:black}}</style></head><body><header><button id="navtoggle" aria-label="目录">☰</button><strong>GERMANY BESS</strong><input id="q" type="search" placeholder="搜索：FNN、§14a、270 kW…" aria-label="全文搜索"><span id="count">19 sections</span><button id="theme" aria-label="切换深浅色">◐</button></header><aside aria-label="章节目录"><a href="#01-basics"><span>01</span> 电力与储能基础</a><a href="#02-grid"><span>02</span> 电网结构与并网点</a><a href="#03-law"><span>03</span> 法规、标准与机构</a><a href="#04-vde"><span>04</span> VDE 4105 与 4110</a><a href="#05-roles"><span>05</span> 项目相关方与责任</a><a href="#06-bess"><span>06</span> 机柜内部设备</a><a href="#07-devices"><span>07</span> 外部设备与保护</a><a href="#08-metering"><span>08</span> SMGW、FNN Steuerbox 与 §14a</a><a href="#09-market"><span>09</span> Direktvermarkter 与市场交易</a><a href="#10-redispatch"><span>10</span> Redispatch 与辅助服务</a><a href="#11-topology"><span>11</span> 控制拓扑与权限仲裁</a><a href="#12-thresholds"><span>12</span> 功率门槛与简化证明</a><a href="#13-certification"><span>13</span> 认证、ZEREZ 与版本</a><a href="#14-process"><span>14</span> 项目实施与交付文件</a><a href="#15-cases"><span>15</span> 五种项目案例</a><a href="#16-interface"><span>16</span> 产品接口与故障策略</a><a href="#17-checklist"><span>17</span> 工程检查清单与易错点</a><a href="#18-glossary"><span>18</span> 中英德术语及自测</a><a href="#19-sources"><span>19</span> 法规索引与维护记录</a></aside><main><div class="hero"><div class="eyebrow">KNOWLEDGE BASE / 2026-12-14</div><h1>德国储能并网技术知识库</h1><p>从零基础到工程应用 · VDE-AR-N 4105 / 4110 · 中文、English、Deutsch</p><p>使用顶部搜索框查找设备、法规、缩写和数值。按 / 聚焦搜索，Esc 清空；目录支持直接定位小节。</p><div class="quick"><a href="#04-vde">4105 / 4110</a><a href="#07-devices">设备索引</a><a href="#12-thresholds">功率门槛</a><a href="#11-topology">控制拓扑</a><a href="#15-cases">五个项目案例</a><a href="#17-checklist">工程清单</a><a href="#18-glossary">术语 &amp; 自测</a><a href="#19-sources">法规原文</a></div><p class="note">学习资料，非施工图、正式规范或认证意见。关键法规已复核；其余内容属于教学概要。项目应确认 VNB、标准版本、保护及认证边界。</p></div><div id="results" hidden></div><article id="01-basics"><div class="eyebrow">CHAPTER 01</div><h1>电力与储能基础</h1><div class="subnav"><a href="#01-basics-s1">从充电与放电开始</a><a href="#01-basics-s2">三个必须会算的公式</a><a href="#01-basics-s3">本章记忆</a></div><h2 id="01-basics-s1">从充电与放电开始</h2>
+<p>储能 BESS（Battery Energy Storage System）通过电池储存能量，PCS 双向转换 AC/DC。充电时表现为负荷（Verbraucher），放电时表现为电源（Erzeuger）；因此要同时审查取电及馈电条件。AC 耦合项目中光伏和储能有独立变流器，共用交流母线；DC 耦合项目中二者可共用逆变器，需按实际单元能力和证书确定累计方式。</p>
+<table>
+<thead>
+<tr>
+  <th>单位</th>
+  <th>德语 / 英语</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>kW</td>
+  <td>Wirkleistung / Active power</td>
+  <td>充放电速度</td>
+</tr>
+<tr>
+  <td>kWh</td>
+  <td>Energie / Energy</td>
+  <td>储存或交换的电量</td>
+</tr>
+<tr>
+  <td>kVA</td>
+  <td>Scheinleistung / Apparent power</td>
+  <td>变流器或变压器的视在功率能力</td>
+</tr>
+<tr>
+  <td>kvar</td>
+  <td>Blindleistung / Reactive power</td>
+  <td>无功功率，用于电压等支撑</td>
+</tr>
+<tr>
+  <td>Hz</td>
+  <td>Frequenz / Frequency</td>
+  <td>交流频率，德国标称 50 Hz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="01-basics-s2">三个必须会算的公式</h2>
+<ul>
+<li>理论运行时间 = 可用电量（kWh）÷ 有功功率（kW）。125 kW / 261 kWh 柜按标称容量为 2.088 h；实际需扣除 SOC 窗口、效率和辅助耗电。</li>
+<li>正弦稳态下 S²=P²+Q²；125 kVA PCS 输出 50 kvar 时，理想有功能力约 114.6 kW。实际依据 P-Q 能力曲线、电流、电压和温度。</li>
+<li>三相平衡条件下 S=√3×线电压×线电流。125 kVA 在 400 V 时约 180 A，仅供理解，不作为电缆或开关选型依据。</li>
+</ul>
+<h2 id="01-basics-s3">本章记忆</h2>
+<p>法规门槛大多看 kW 或 kVA，而不是 kWh。功率符号必须约定：本教材中储能放电为正、充电为负，NAP 馈电为正、取电为负。</p>
+</article><article id="02-grid"><div class="eyebrow">CHAPTER 02</div><h1>电网结构与并网点</h1><div class="subnav"><a href="#02-grid-s1">公共电网与客户内部电网</a><a href="#02-grid-s2">功率平衡</a><a href="#02-grid-s3">设计前确认</a></div><h2 id="02-grid-s1">公共电网与客户内部电网</h2>
+<table>
+<thead>
+<tr>
+  <th>电压等级</th>
+  <th>常见值</th>
+  <th>技术规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Niederspannung 低压</td>
+  <td>230/400 V</td>
+  <td>4100、4105</td>
+</tr>
+<tr>
+  <td>Mittelspannung 中压</td>
+  <td>10/20/30 kV</td>
+  <td>4110</td>
+</tr>
+<tr>
+  <td>Hochspannung 高压</td>
+  <td>110 kV</td>
+  <td>4120</td>
+</tr>
+<tr>
+  <td>Höchstspannung 超高压</td>
+  <td>220/380 kV</td>
+  <td>4130</td>
+</tr>
+</tbody>
+</table>
+<p>NAP（Netzanschlusspunkt）是接入点，PCC 是公共耦合点；正式项目还需要区分 Netzverknüpfungspunkt、产权分界点、测量点和结算点。以实际公共电网接入位置为出发点，而非机柜输出电压。工厂拥有 20/0.4 kV 变压器时，400 V 储能柜仍可能处于中压客户设施中。</p>
+<p><img src="assets/connection.svg" alt="低压与中压并网示意" /></p>
+<h2 id="02-grid-s2">功率平衡</h2>
+<p>忽略损耗：P_NAP = P_PV + P_BESS − P_Load。光伏 80 kW、储能放电 60 kW、工厂负荷 100 kW，则 NAP 馈电 40 kW。零馈电时要控制整个站点，不是简单把 PCS 设为零。若光伏过剩且电池充满，必须有其他获准的调节手段，例如光伏降功率。</p>
+<h2 id="02-grid-s3">设计前确认</h2>
+<p>公共接入电压、NAP、产权、变压器、短路容量、CT/VT 位置、合同取电及馈电功率、既有光伏及其他电源。</p>
+</article><article id="03-law"><div class="eyebrow">CHAPTER 03</div><h1>法规、标准与机构</h1><div class="subnav"><a href="#03-law-s1">分清法律与工程标准</a><a href="#03-law-s2">机构</a><a href="#03-law-s3">直接跳转</a></div><h2 id="03-law-s1">分清法律与工程标准</h2>
+<table>
+<thead>
+<tr>
+  <th>层级</th>
+  <th>代表</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>欧盟</td>
+  <td>RfG 等 Network Codes</td>
+  <td>欧洲电网接入框架；不能机械地将所有发电规则套用到储能</td>
+</tr>
+<tr>
+  <td>德国法律</td>
+  <td>EnWG、EEG、MsbG、EnFG</td>
+  <td>电网义务、可再生能源、计量和融资</td>
+</tr>
+<tr>
+  <td>实施条例及决定</td>
+  <td>NELEV、EAAV、BK6-22-300、MaStRV</td>
+  <td>证明要求、补充技术、低压控制和登记</td>
+</tr>
+<tr>
+  <td>技术规则</td>
+  <td>VDE-AR-N 4100/4105/4110</td>
+  <td>电气安全和接入行为</td>
+</tr>
+<tr>
+  <td>当地技术条件</td>
+  <td>TAB、Netzanschlussvertrag</td>
+  <td>具体接入及参数</td>
+</tr>
+<tr>
+  <td>工程文件</td>
+  <td>SLD、FDS、ICD、Schutzkonzept</td>
+  <td>实际设备、接线、控制及责任</td>
+</tr>
+</tbody>
+</table>
+<p>EnWG §49 将能源设施安全与公认技术规则联系起来。标准不是议会法律，但在合规证明中重要。当地 TAB 也不能脱离上位法规理解。</p>
+<h2 id="03-law-s2">机构</h2>
+<p>VDE FNN：技术接入及运行规则；BNetzA：联邦网络监管；BSI：信息安全及 SMGW；DAkkS：国家认可机构；FGW：技术指南与 ZEREZ。FGW TR3 涉及测量测试、TR4 涉及模型、TR8 涉及认证。VNB/ÜNB 是电网运营商，不是上述监管机构。</p>
+<h2 id="03-law-s3">直接跳转</h2>
+<p><a href="https://www.gesetze-im-internet.de/enwg_2005/__49.html">EnWG §49</a> · <a href="https://www.vde.com/de/fnn/dokumente/alle-vde-anwendungsregeln">VDE FNN 规则目录</a> · <a href="#19-sources">法规索引</a>。</p>
+</article><article id="04-vde"><div class="eyebrow">CHAPTER 04</div><h1>VDE 4105 与 4110</h1><div class="subnav"><a href="#04-vde-s1">先看接入电压，再看技术及证明路径</a><a href="#04-vde-s2">版本与过渡</a><a href="#04-vde-s3">重要并网功能</a></div><h2 id="04-vde-s1">先看接入电压，再看技术及证明路径</h2>
+<table>
+<thead>
+<tr>
+  <th>对比</th>
+  <th>4105</th>
+  <th>4110</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>范围</td>
+  <td>低压发电与储能并网</td>
+  <td>中压客户设施（含发电、用电、储能）</td>
+</tr>
+<tr>
+  <td>保护</td>
+  <td>集成/中央 NA-Schutz 等</td>
+  <td>中压开关、解列及其他保护</td>
+</tr>
+<tr>
+  <td>控制</td>
+  <td>适用的 P/Q、频率及限功率功能</td>
+  <td>更全面的并网支撑与站级协调要求</td>
+</tr>
+<tr>
+  <td>证明</td>
+  <td>适用的单元/组件及项目证明</td>
+  <td>常规或符合 NELEV/EAAV 的简化路径</td>
+</tr>
+<tr>
+  <td>远动</td>
+  <td>视 VNB 要求</td>
+  <td>常见，按 TAB</td>
+</tr>
+</tbody>
+</table>
+<p>不能把 135 kW 当作 4105 与 4110 唯一分界。小型中压设施仍需符合中压客户接入条件；符合简化路径时可能使用 4105 技术证明并满足补充要求。</p>
+<h2 id="04-vde-s2">版本与过渡</h2>
+<p>截至 2026-12-14，VDE FNN 公布 4105:2026-03、4110:2027-01。4105 官方 FAQ 涉及 2027-03-01 过渡期结束后的证书条件；4110 新版在 2026 年 12 月发布。项目适用版本由申请、投运、证书以及过渡规则决定，不应只看标准封面年份。核查 <a href="https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/erzeugungsanlagen-am-niederspannungsnetz-vde-ar-n-4105-2018">4105 FAQ</a> 和 <a href="https://www.vde.com/de/fnn/themen/tar/tar-mittelspannung-vde-ar-n-4110/tar-mittelspannung-vde-ar-n4110">4110</a>。</p>
+<h2 id="04-vde-s3">重要并网功能</h2>
+<table>
+<thead>
+<tr>
+  <th>功能</th>
+  <th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P(f)</td>
+  <td>根据频率调整有功功率</td>
+</tr>
+<tr>
+  <td>Q(U)</td>
+  <td>根据电压调节无功功率</td>
+</tr>
+<tr>
+  <td>cos φ(P)</td>
+  <td>根据有功调整功率因数</td>
+</tr>
+<tr>
+  <td>FRT / LVRT / HVRT</td>
+  <td>故障电压期间按规定保持连接与支撑</td>
+</tr>
+<tr>
+  <td>RoCoF</td>
+  <td>频率变化率及对应耐受能力</td>
+</tr>
+<tr>
+  <td>Leistungsgradient</td>
+  <td>功率变化率</td>
+</tr>
+<tr>
+  <td>Wiederzuschaltung</td>
+  <td>按允许条件重新并网</td>
+</tr>
+<tr>
+  <td>PAV,E</td>
+  <td>合同馈电有功功率及相应控制监控</td>
+</tr>
+</tbody>
+</table>
+<p>PCS 的快速电流/电压响应与 EZA 的站级闭环不同。不能因为 EMS 具有 Q(U) 功能就认定全部 PCS、系统动态响应或认证均满足要求。完整标准为受版权保护的正式规范，本手册不提供替代性整定值。</p>
+</article><article id="05-roles"><div class="eyebrow">CHAPTER 05</div><h1>项目相关方与责任</h1><div class="subnav"><a href="#05-roles-s1">角色查询表</a><a href="#05-roles-s2">谁来回答什么问题？</a></div><h2 id="05-roles-s1">角色查询表</h2>
+<table>
+<thead>
+<tr>
+  <th>角色</th>
+  <th>全称 / 英文</th>
+  <th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Anlagenbetreiber</td>
+  <td>Plant operator</td>
+  <td>运营、并网及法定义务</td>
+</tr>
+<tr>
+  <td>Eigentümer / Investor</td>
+  <td>Owner</td>
+  <td>资产与投资</td>
+</tr>
+<tr>
+  <td>Anschlussnehmer / Anschlussnutzer</td>
+  <td>Connection customer / user</td>
+  <td>接入合同与实际使用</td>
+</tr>
+<tr>
+  <td>VNB / DSO</td>
+  <td>Verteilnetzbetreiber</td>
+  <td>配电网接入、调度及 TAB</td>
+</tr>
+<tr>
+  <td>ÜNB / TSO</td>
+  <td>Übertragungsnetzbetreiber</td>
+  <td>输电网安全与平衡</td>
+</tr>
+<tr>
+  <td>MSB</td>
+  <td>Messstellenbetreiber</td>
+  <td>结算计量及相应设备</td>
+</tr>
+<tr>
+  <td>GWA</td>
+  <td>Gateway Administrator</td>
+  <td>SMGW 安全管理</td>
+</tr>
+<tr>
+  <td>Direktvermarkter</td>
+  <td>Direct marketer</td>
+  <td>EEG 电力直接营销</td>
+</tr>
+<tr>
+  <td>Stromhändler</td>
+  <td>Electricity trader</td>
+  <td>电力买卖</td>
+</tr>
+<tr>
+  <td>Speicheroptimierer</td>
+  <td>BESS optimizer</td>
+  <td>市场收益、运行计划</td>
+</tr>
+<tr>
+  <td>Aggregator / BSP</td>
+  <td>Balancing service provider</td>
+  <td>聚合资源与平衡市场</td>
+</tr>
+<tr>
+  <td>BKV / BRP</td>
+  <td>Bilanzkreisverantwortlicher</td>
+  <td>平衡组管理</td>
+</tr>
+<tr>
+  <td>EIV</td>
+  <td>Einsatzverantwortlicher</td>
+  <td>Redispatch 运行计划、协调</td>
+</tr>
+<tr>
+  <td>BTR</td>
+  <td>Betreiber der technischen Ressource</td>
+  <td>技术资源与相关结算数据</td>
+</tr>
+<tr>
+  <td>EPC / Anlagenplaner</td>
+  <td>工程总包 / 设计方</td>
+  <td>系统设计、采购、施工、集成</td>
+</tr>
+<tr>
+  <td>Elektrofachbetrieb</td>
+  <td>电气施工方</td>
+  <td>合规电气安装与测试</td>
+</tr>
+<tr>
+  <td>BESS OEM / PCS Hersteller</td>
+  <td>储能及变流器厂家</td>
+  <td>产品、证书、接口、技术支持</td>
+</tr>
+<tr>
+  <td>EZA / EMS Anbieter</td>
+  <td>控制系统供应商</td>
+  <td>站级控制与调度</td>
+</tr>
+<tr>
+  <td>Zertifizierungsstelle / Prüflabor</td>
+  <td>认证机构 / 实验室</td>
+  <td>技术证明、测试</td>
+</tr>
+<tr>
+  <td>O&amp;M</td>
+  <td>Operation and maintenance</td>
+  <td>运行维护</td>
+</tr>
+</tbody>
+</table>
+<h2 id="05-roles-s2">谁来回答什么问题？</h2>
+<p>接入容量、远动协议、TAB：VNB；计量及控制盒安装：MSB/VNB；保护及认证路径：设计方、认证机构、VNB；产品能力及证书：OEM；商业调度：Optimizer/Direktvermarkter；市场 PQ：BSP/ÜNB；接口联调：各控制器厂家与集成商。</p>
+<p>同一企业可能承担多个角色，法律职责与供货边界仍要写清。</p>
+</article><article id="06-bess"><div class="eyebrow">CHAPTER 06</div><h1>机柜内部设备</h1><div class="subnav"><a href="#06-bess-s1">设备字典</a><a href="#06-bess-s2">SOC、SOH、SOP</a></div><h2 id="06-bess-s1">设备字典</h2>
+<table>
+<thead>
+<tr>
+  <th>设备</th>
+  <th>中文 / 作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cell / Module / Rack</td>
+  <td>电芯、模组、电池簇</td>
+</tr>
+<tr>
+  <td>BMS</td>
+  <td>Battery Management System：电芯电压、温度、SOC、SOH、功率边界及保护</td>
+</tr>
+<tr>
+  <td>PCS</td>
+  <td>Power Conversion System：双向 AC/DC、有功及无功执行</td>
+</tr>
+<tr>
+  <td>Cabinet EMS</td>
+  <td>机柜 EMS：PCS/BMS 协调、远程执行、设备状态</td>
+</tr>
+<tr>
+  <td>HVAC / TMS</td>
+  <td>热管理</td>
+</tr>
+<tr>
+  <td>FSS</td>
+  <td>火灾探测、告警及适用消防功能</td>
+</tr>
+<tr>
+  <td>DC contactor / fuse</td>
+  <td>直流通断及过流保护</td>
+</tr>
+<tr>
+  <td>AC breaker</td>
+  <td>交流保护及切断</td>
+</tr>
+<tr>
+  <td>IMD / SPD</td>
+  <td>适用的绝缘监测、浪涌保护</td>
+</tr>
+<tr>
+  <td>E-Stop / Aux supply</td>
+  <td>紧急停机、辅助供电</td>
+</tr>
+</tbody>
+</table>
+<h2 id="06-bess-s2">SOC、SOH、SOP</h2>
+<p>SOC 是剩余电量比例，SOH 是电池健康状态，SOP 是当前功率能力。SOC 80% 并不保证可以满功率放电；BMS 可能因电芯电压、温度及老化降低可用功率。上级 EMS 应读取可用充电/放电功率与能量，而不只读取 SOC。</p>
+<p>BMS/PCS 安全限制不能被商业指令覆盖。保留 PCS 本地规定的并网响应，不要因启用 Remote Mode 而关闭必要功能。</p>
+</article><article id="07-devices"><div class="eyebrow">CHAPTER 07</div><h1>外部设备与保护</h1><div class="subnav"><a href="#07-devices-s1">NA-Schutz（Netz- und Anlagenschutz）</a><a href="#07-devices-s2">Kuppelschalter（并网切断开关）与 ÜKES</a><a href="#07-devices-s3">EZA-Regler / PPC</a><a href="#07-devices-s4">PAV,E 监控 / Schutz</a><a href="#07-devices-s5">Fernwirkgerät / RTU</a><a href="#07-devices-s6">NAP Meter / Netzanalysator</a></div><h2 id="07-devices-s1">NA-Schutz（Netz- und Anlagenschutz）</h2>
+<p>低压电网及设备保护，监测规定位置的电压、频率等，在保护动作条件满足时通过符合要求的独立路径触发切断。根据 4105:2026-03 官方 FAQ，相关最大视在功率之和 &gt;30 kVA 时需要中央 NA-Schutz；≤30 kVA 不表示免除保护。不要用普通 Modbus 停机代替规定跳闸。</p>
+<h2 id="07-devices-s2">Kuppelschalter（并网切断开关）与 ÜKES</h2>
+<p>Kuppelschalter 执行实际电气切断，开关形式、动作时间、冗余、位置反馈由保护方案确定。ÜKES = Übergeordneter Entkupplungsschutz，上级解列保护，常涉及中压项目；不得简单等同于低压 NA-Schutz。中压过流、接地等保护还须按项目设计。</p>
+<h2 id="07-devices-s3">EZA-Regler / PPC</h2>
+<p>EZA = Erzeugungsanlage（设施）；EZE = Erzeugungseinheit（单元）。PPC 读取 NAP 测量，将 P/Q 目标与实际值比较，协调各 PCS / PV 逆变器。在允许的设备能力内满足 VNB 指令、限馈及相应电压无功要求。它不负责电价预测。功能可由经认可的集成控制器承担，不一定独立采购。</p>
+<h2 id="07-devices-s4">PAV,E 监控 / Schutz</h2>
+<p>正常限馈控制与超限监控/保护是不同功能。PAV,E 是约定馈电功率；安装功率较大、合同限馈较小时，要确认规定的监控、独立性、保护动作与测试证明。不能用任意 EMS 的 Maximum Export 参数替代规定保护。新版 4105 FAQ 还描述特定 EAAV 项目的替代 PAV,E 保护证明路径，应按具体适用条件审查。</p>
+<h2 id="07-devices-s5">Fernwirkgerät / RTU</h2>
+<p>远动终端将 VNB 调度中心指令传到站内并反馈实际值、开关位置、告警及状态。IEC 60870-5-104 是常见协议，但应按当地 TAB/点表。RTU 不天然承担 EZA 闭环；二者可在满足要求时集成。</p>
+<h2 id="07-devices-s6">NAP Meter / Netzanalysator</h2>
+<p>实时读取 P/Q/U/I/f，为 EZA 提供闭环数据。与法定结算表可能分开。CT（Stromwandler）、VT（Spannungswandler）用于电流/电压测量转换，保护和计量回路须独立审查。</p>
+<p><img src="assets/topology.svg" alt="控制与保护拓扑" /></p>
+<p>参考：<a href="https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/erzeugungsanlagen-am-niederspannungsnetz-vde-ar-n-4105-2018">4105 官方 FAQ</a> · <a href="https://www.gesetze-im-internet.de/eaav/__3.html">EAAV §3</a>。</p>
+</article><article id="08-metering"><div class="eyebrow">CHAPTER 08</div><h1>SMGW、FNN Steuerbox 与 §14a</h1><div class="subnav"><a href="#08-metering-s1">计量设备并非同义词</a><a href="#08-metering-s2">MsbG §29</a><a href="#08-metering-s3">EnWG §14a（低压取电控制）</a></div><h2 id="08-metering-s1">计量设备并非同义词</h2>
+<table>
+<thead>
+<tr>
+  <th>术语</th>
+  <th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Stromzähler / Zweirichtungszähler</td>
+  <td>电表 / 双向电表</td>
+</tr>
+<tr>
+  <td>mME</td>
+  <td>Moderne Messeinrichtung，现代计量装置</td>
+</tr>
+<tr>
+  <td>iMSys</td>
+  <td>智能计量系统，计量装置与 SMGW 组成</td>
+</tr>
+<tr>
+  <td>SMGW</td>
+  <td>Smart Meter Gateway，安全通信与授权访问</td>
+</tr>
+<tr>
+  <td>RLM</td>
+  <td>Registrierende Leistungsmessung，负荷曲线计量</td>
+</tr>
+<tr>
+  <td>NAP Meter</td>
+  <td>并网点实时控制用测量，不自动等于结算表</td>
+</tr>
+<tr>
+  <td>Erzeugungszähler / Speicherzähler</td>
+  <td>发电及储能支路计量</td>
+</tr>
+</tbody>
+</table>
+<p>SMGW 不是普通 4G 路由器。WAN 连接授权后台，LMN 连接计量装置，HAN/CLS 支持本地系统及相关安全控制链路。MSB/GWA 管理相应基础设施。FNN Steuerbox 负责接收授权控制指令，并通过继电器/DI 或 EEBUS 等项目指定接口传递；本身通常不做 P/Q 闭环。KNX 等接口按适用版本和设备能力判断。</p>
+<h2 id="08-metering-s2">MsbG §29</h2>
+<p>重点部署类别：年用电量 &gt;6000 kWh、存在 §14a 协议的终端用户、装机 &gt;7 kW 且属于适用定义的设施。具体需查 §45 部署时间、§30 经济条件及 MSB；不能由纯储能功率直接推断立即安装。§29(5) 另有针对永久零馈电并向基础 MSB 作书面形式声明的控制装置例外，带四年限制；不自动豁免 iMSys 或 §14a 取电侧义务。</p>
+<h2 id="08-metering-s3">EnWG §14a（低压取电控制）</h2>
+<p>重点判断 2024-01-01 起投运、低压接入、可控用电设施的网侧接入功率 &gt;4.2 kW，含储能充电。既有设施及改造需审查过渡规定。只允许光伏充电的软件设置不必然排除适用性。该机制针对网侧取电，不是要求储能向网放电。基本最低功率 4.2 kW 是特定控制场景的概念，不是永久充电上限；多设备 EMS 的最低功率按具体规则计算。</p>
+<ul>
+<li>直接控制：FNN/控制装置 → 单个受控设备。</li>
+<li>EMS 控制：FNN/控制装置 → 站级 EMS → 储能、充电桩等；根据可控设施总体约束和现场自发电分配功率。</li>
+</ul>
+<p>示例：PV 50 kW、普通负荷 20 kW、储能是唯一受控设备、允许网侧取电 4.2 kW，忽略损耗时充电可能达到 34.2 kW。必须区分整个 NAP 功率与适用可控设施的网侧取电定义。</p>
+<p>参考：<a href="https://www.gesetze-im-internet.de/messbg/__29.html">MsbG §29</a> · <a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html">BNetzA §14a FAQ</a>。</p>
+</article><article id="09-market"><div class="eyebrow">CHAPTER 09</div><h1>Direktvermarkter 与市场交易</h1><div class="subnav"><a href="#09-market-s1">谁决定何时充放电？</a><a href="#09-market-s2">EEG §10b</a><a href="#09-market-s3">EEG §9 与混合充电</a></div><h2 id="09-market-s1">谁决定何时充放电？</h2>
+<p>Direktvermarkter 是直接营销可再生电力的市场参与方；纯储能常由 Stromhändler、Speicheroptimierer 或 Aggregator 优化交易。同一公司可承担多个角色，但市场调度不能覆盖法定电网控制。</p>
+<table>
+<thead>
+<tr>
+  <th>收益模式</th>
+  <th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Peak shaving</td>
+  <td>降低需量峰值</td>
+</tr>
+<tr>
+  <td>Eigenverbrauch</td>
+  <td>增加本地光伏自用</td>
+</tr>
+<tr>
+  <td>Day-Ahead / Intraday</td>
+  <td>日前/日内交易</td>
+</tr>
+<tr>
+  <td>Multi-use</td>
+  <td>协调本地与市场用途</td>
+</tr>
+<tr>
+  <td>FCR / aFRR / mFRR</td>
+  <td>符合 PQ 的商业平衡服务</td>
+</tr>
+</tbody>
+</table>
+<p>例：购买 200 kWh × €0.06=€12，往返效率90%时出售180 kWh × €0.18=€32.40，交易毛差 €20.40；尚未扣电网费、税费、衰减及交易费用。</p>
+<h2 id="09-market-s2">EEG §10b</h2>
+<p>适用的直接营销设施安装功率 &gt;25 kW 时，须提供实际馈电读取及远控调节能力，允许满足条件的多个设施共用技术装置。自 2028-01-01 起且已安装 iMSys 的适用设施，通过 SMGW 实现规定功能；还要查 §100 等过渡适用条件。§10b(3) 保障电网运营商法定控制权。纯网电储能不自动适用 EEG 直接营销规则。</p>
+<p>Direktvermarktungsbox / Trading Gateway / VPP Gateway 是商业实现方式，并非全国统一强制硬件。安全 API/VPN、现场网关或 EMS 接口皆可能，但适用 §10b 的项目需规划 SMGW 路径。</p>
+<h2 id="09-market-s3">EEG §9 与混合充电</h2>
+<p>§9 是发电设施电网控制要求，具体按投运时间、功率与过渡条款判断，不等同 §10b。常规有偿 EEG 支持中 &gt;100 kW 是直接营销重要门槛，有例外；不能直接套在纯储能。PV 与网电混充时应按 EEG §19、MiSpeL 适用规则及实施时间确定电量归属、15 分钟计量及结算方式；不能把全部储能馈电认定为享受 EEG 支持。</p>
+<p>来源：<a href="https://www.gesetze-im-internet.de/eeg_2014/__10b.html">EEG §10b</a> · <a href="https://www.gesetze-im-internet.de/eeg_2014/__9.html">EEG §9</a> · <a href="https://www.gesetze-im-internet.de/eeg_2014/__19.html">EEG §19</a>。</p>
+</article><article id="10-redispatch"><div class="eyebrow">CHAPTER 10</div><h1>Redispatch 与辅助服务</h1><div class="subnav"><a href="#10-redispatch-s1">Redispatch（再调度）</a><a href="#10-redispatch-s2">商业平衡服务</a></div><h2 id="10-redispatch-s1">Redispatch（再调度）</h2>
+<p>电网拥堵或安全需要时，依法要求相关设施改变原运行计划。EnWG §13a 涉及额定功率 ≥100 kW 的发电或储能设施，以及电网运营商可随时远控的其他相关设施；可能调整有功/无功发电或有功取电。配电侧相关义务还应查 §14。100/125 kW 单柜就值得核查；不能用整个 NAP 的简单总功率替代法定资源定义。</p>
+<p>Duldungsfall：容许电网侧实施调整（VNB→RTU→站级控制）；Aufforderungsfall：运行方按要求执行（VNB→EIV→EMS→控制器）。具体市场流程、资源登记、基线、结算及数据交换按 BNetzA/VNB 要求；不必购买名为 Redispatch Box 的独立设备。EIV、BTR、BKV 角色可委托但须明确职责。</p>
+<h2 id="10-redispatch-s2">商业平衡服务</h2>
+<table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>英文 / 德语</th>
+  <th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FCR</td>
+  <td>Frequency Containment Reserve / Primärregelleistung</td>
+  <td>频率偏差响应</td>
+</tr>
+<tr>
+  <td>aFRR</td>
+  <td>Automatic Frequency Restoration Reserve / Sekundärregelleistung</td>
+  <td>自动激活</td>
+</tr>
+<tr>
+  <td>mFRR</td>
+  <td>Manual Frequency Restoration Reserve / Minutenreserve</td>
+  <td>调度激活</td>
+</tr>
+</tbody>
+</table>
+<p>BSP / Aggregator 与 ÜNB 对接，参与市场需要适用 PQ（Präqualifikation），关注响应速度、计量、数据、可用性、SOC 和冗余。PCS 的法定 P(f) 并不等同于商业 FCR 资格。快速 FCR 响应可能本地实现，不应强制经过所有云端控制层。</p>
+<p>来源：<a href="https://www.gesetze-im-internet.de/enwg_2005/__13a.html">EnWG §13a</a> · <a href="https://www.regelleistung.net/">Regelleistung.net</a>。</p>
+</article><article id="11-topology"><div class="eyebrow">CHAPTER 11</div><h1>控制拓扑与权限仲裁</h1><div class="subnav"><a href="#11-topology-s1">全功能参考架构</a><a href="#11-topology-s2">三种有效架构</a><a href="#11-topology-s3">功率计算与边界</a><a href="#11-topology-s4">功能优先级</a></div><h2 id="11-topology-s1">全功能参考架构</h2>
+<p><img src="assets/topology.svg" alt="德国储能控制系统拓扑" /></p>
+<table>
+<thead>
+<tr>
+  <th>路径</th>
+  <th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>VNB → FNN/RTU → EZA</td>
+  <td>馈电/PQ 等电网控制</td>
+</tr>
+<tr>
+  <td>VNB → SMGW/Steuerbox → EMS</td>
+  <td>适用 §14a 取电控制</td>
+</tr>
+<tr>
+  <td>Marketer/Optimizer → EMS → EZA</td>
+  <td>市场目标</td>
+</tr>
+<tr>
+  <td>NAP Meter → EZA</td>
+  <td>实时反馈</td>
+</tr>
+<tr>
+  <td>EZA → Cabinet EMS → PCS</td>
+  <td>最终 P/Q 执行</td>
+</tr>
+<tr>
+  <td>BMS/PCS → 上级控制</td>
+  <td>实际状态和设备能力</td>
+</tr>
+<tr>
+  <td>NA-Schutz/ÜKES → Kuppelschalter</td>
+  <td>独立保护跳闸</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-topology-s2">三种有效架构</h2>
+<p>A：第三方 EMS 计算目标，EZA 实施闭环、唯一写入机柜执行值（新建项目优先考虑）。B：第三方 EMS 保留机柜主站，向 EZA 提交目标，接收并按规定转发 EZA 输出；验证延迟、刷新、故障响应与认证边界。C：独立目标/限值/执行值通道由经验证的仲裁器管理。禁止两个控制器无协调写同一 P_Setpoint。</p>
+<p>ECI（External Control Interface）是本手册定义的外部控制功能集合，不是 VDE 规定的盒子。可集成于机柜 EMS、站级 EMS、EZA 或工业网关。内容包括物理接口、协议、权限、仲裁、心跳、有效期、备用值和反馈。</p>
+<h2 id="11-topology-s3">功率计算与边界</h2>
+<p>约定馈电为正，P_NAP=P_PV+P_BESS−P_Load。若 VNB 允许馈电 50 kW，PV 40 kW、负荷 60 kW，则 BESS 放电上限 70 kW；市场请求 100 kW 时仍要受 BMS/PCS 能力限制。若 PV 太高而电池充电能力不足，须协调 PV 或其他获准措施。不能仅靠 clamp 让不可行约束变成可行。</p>
+<h2 id="11-topology-s4">功能优先级</h2>
+<p>独立保护及硬件安全不可覆盖；法定电网控制和规定的并网支撑必须得到实现；设备 P/Q/S 和电池边界始终有效；市场承诺与本地削峰由合同协调。具体冲突、降额、不可行状态、指令有效期、恢复方式和告警写入 FDS。此分层不是法定固定优先级表。</p>
+</article><article id="12-thresholds"><div class="eyebrow">CHAPTER 12</div><h1>功率门槛与简化证明</h1><div class="subnav"><a href="#12-thresholds-s1">功率门槛速查</a><a href="#12-thresholds-s2">NELEV §2(4) 与 EAAV</a><a href="#12-thresholds-s3">多柜计算</a></div><h2 id="12-thresholds-s1">功率门槛速查</h2>
+<table>
+<thead>
+<tr>
+  <th>数值</th>
+  <th>计算对象</th>
+  <th>初筛意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>&gt;4.2 kW</td>
+  <td>适用低压设施网侧取电能力</td>
+  <td>§14a，核查投运日期等</td>
+</tr>
+<tr>
+  <td>&gt;7 kW</td>
+  <td>MsbG 定义的设施安装功率</td>
+  <td>iMSys/控制部署相关</td>
+</tr>
+<tr>
+  <td>&gt;6000 kWh/年</td>
+  <td>终端用户年度用电</td>
+  <td>iMSys 部署相关</td>
+</tr>
+<tr>
+  <td>&gt;25 kW</td>
+  <td>适用 EEG 直接营销设施装机</td>
+  <td>§10b 远控，§9 的条件另查</td>
+</tr>
+<tr>
+  <td>&gt;30 kVA</td>
+  <td>相关最大视在功率之和</td>
+  <td>4105 中央 NA-Schutz</td>
+</tr>
+<tr>
+  <td>≥100 kW</td>
+  <td>法定发电/储能资源额定功率</td>
+  <td>Redispatch，另有远控条件</td>
+</tr>
+<tr>
+  <td>&gt;100 kW</td>
+  <td>适用 EEG 设施装机</td>
+  <td>常规有偿 EEG 支持直接营销相关</td>
+</tr>
+<tr>
+  <td>≥135 kW</td>
+  <td>相关发电设施分类/适用累计功率</td>
+  <td>Type B、EAAV 的重要起点</td>
+</tr>
+<tr>
+  <td>≤270 kW</td>
+  <td>累计安装/最大馈电功率</td>
+  <td>NELEV §2(4) 第一简化候选</td>
+</tr>
+<tr>
+  <td>&gt;270 至 ≤500 kW</td>
+  <td>同公共网连接点后累计安装</td>
+  <td>中压及以上第二简化候选，馈电仍 ≤270 kW</td>
+</tr>
+<tr>
+  <td>54%</td>
+  <td>PAV,E / 安装有功</td>
+  <td>EAAV 特定监控方案条件</td>
+</tr>
+<tr>
+  <td>950 kW</td>
+  <td>具体认证/保护条款</td>
+  <td>临时附条件证书签发期已于 2025-12-31 结束</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-thresholds-s2">NELEV §2(4) 与 EAAV</h2>
+<p>第一路径：适用 Type B、最大馈电不超过270 kW、同公共电网连接点后累计安装不超过270 kW，具备所需有效单元及组件证书等条件。第二路径：累计超过270且不超过500 kW、中压或更高电压连接、最大馈电不超过270 kW，还需符合保护安装及投运测试证明等要求。EAAV 针对其适用的135–500 kW设施规定额外技术条件。不能仅凭限馈参数豁免整站认证。</p>
+<p>EAAV §3(2)：对适用的累计 &gt;270 kW 设施涉及解列保护、合同馈电监控；54% 是相应监控方式的最低值规则。低于54%可以在满足相应中压监控技术规则时采用。不是最低放电功率。500×54%=270 kW；设零馈电仍要确认适用保护监控方案。</p>
+<h2 id="12-thresholds-s3">多柜计算</h2>
+<table>
+<thead>
+<tr>
+  <th>125 kW 柜数量</th>
+  <th>安装功率</th>
+  <th>容量（261 kWh/柜）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>125 kW</td>
+  <td>261 kWh</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>250 kW</td>
+  <td>522 kWh</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>375 kW</td>
+  <td>783 kWh</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>500 kW</td>
+  <td>1044 kWh</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>625 kW</td>
+  <td>1305 kWh</td>
+</tr>
+</tbody>
+</table>
+<p>PAV,E（馈电约定）与 PAV,B（取电约定）独立。累计方式必须按适用法规，计入既有 PV/发电单元等。限馈不会自动降低安装功率。135 kW 不是电压等级分界。</p>
+<p>来源：<a href="https://www.gesetze-im-internet.de/nelev/__2.html">NELEV §2</a> · <a href="https://www.gesetze-im-internet.de/eaav/__3.html">EAAV §3</a> · <a href="https://www.gesetze-im-internet.de/eaav/BJNR09F0A0024.html">EAAV 全文</a>。</p>
+</article><article id="13-certification"><div class="eyebrow">CHAPTER 13</div><h1>认证、ZEREZ 与版本</h1><div class="subnav"><a href="#13-certification-s1">产品合规不是整站合规</a><a href="#13-certification-s2">ZEREZ</a></div><h2 id="13-certification-s1">产品合规不是整站合规</h2>
+<p>CE、EMC、LVD、IEC 62619、UN38.3 分别涉及适用产品法规、安全/电磁兼容、电池安全及运输等；不能替代德国并网证明。Einheitenzertifikat（单元）、Komponentenzertifikat（组件）、Anlagenzertifikat（电站）、Konformitätserklärung（电站符合性声明）、Prüfprotokoll（测试）各有作用。</p>
+<p>完整电站认证关注 PCS/光伏、变压器、电缆、保护、测量、EZA、仿真模型及 NAP 的综合表现。NELEV 简化路径仅改变特定证明要求，不免除实际技术要求。</p>
+<h2 id="13-certification-s2">ZEREZ</h2>
+<p>Zentrales Register für Einheiten- und Komponentenzertifikate，单元及组件证书中央登记系统。2025-02-01 起按相关 NELEV 要求使用。核对生产商、型号、额定功率、固件、标准版本、证书状态、附加条件与 ZEREZ ID。登记不是整站运行许可。软件升级不得覆盖 VNB 规定的电气特性（NELEV §2(6)）。</p>
+<p>项目证书包：PCS 证书及 P-Q 曲线、FGW 测试/模型、EZA 证明、变压器参数、保护及点表、仿真模型、FAT/SAT 和调试记录。4105/4110 新旧版本需确认过渡条件。</p>
+<p>来源：<a href="https://www.zerez.net/">ZEREZ</a> · <a href="https://www.gesetze-im-internet.de/nelev/">NELEV</a> · <a href="https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/erzeugungsanlagen-am-niederspannungsnetz-vde-ar-n-4105-2018">4105 FAQ</a>。</p>
+</article><article id="14-process"><div class="eyebrow">CHAPTER 14</div><h1>项目实施与交付文件</h1><div class="subnav"><a href="#14-process-s1">项目路线</a><a href="#14-process-s2">文档清单</a></div><h2 id="14-process-s1">项目路线</h2>
+<ol>
+<li>项目开发：商业模式、场地、功率、负荷与 PV。</li>
+<li>Netzanschlussanfrage：向 VNB 提交并网申请，评估电网兼容性。</li>
+<li>Netzanschlusszusage / Vertrag：明确 NAP、PAV,E、PAV,B、TAB。</li>
+<li>详细设计：SLD、保护、控制、计量、通信、责任划分。</li>
+<li>技术证明/认证：根据适用路径提交设备及整站文件。</li>
+<li>采购、FAT、现场安装、SAT、保护和功率控制测试。</li>
+<li>Inbetriebsetzung / Betriebserlaubnis：按适用流程完成调试及运行许可。</li>
+<li>MaStR、市场角色及商业接入：按各自期限办理；MaStR 相关登记一般为一个月。</li>
+<li>运维、告警及软件变更管理。</li>
+</ol>
+<h2 id="14-process-s2">文档清单</h2>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SLD / Einlinienschaltbild</td>
+  <td>一次图</td>
+</tr>
+<tr>
+  <td>Schutzkonzept</td>
+  <td>保护功能、范围、跳闸路径</td>
+</tr>
+<tr>
+  <td>Regelungskonzept / FDS</td>
+  <td>控制模式、优先权、故障行为</td>
+</tr>
+<tr>
+  <td>Messkonzept</td>
+  <td>计量点、结算、电量归属</td>
+</tr>
+<tr>
+  <td>ICD / Signalliste / Register Map</td>
+  <td>接口、信号、寄存器及权限</td>
+</tr>
+<tr>
+  <td>Kommunikationsplan</td>
+  <td>网络和安全分区</td>
+</tr>
+<tr>
+  <td>BOM / Responsibility Matrix</td>
+  <td>设备及供货、施工、调试责任</td>
+</tr>
+<tr>
+  <td>FAT / SAT / Prüfprotokoll</td>
+  <td>验收及测试记录</td>
+</tr>
+<tr>
+  <td>Inbetriebsetzungsprotokoll</td>
+  <td>投运记录</td>
+</tr>
+<tr>
+  <td>O&amp;M Manual</td>
+  <td>运行维护</td>
+</tr>
+</tbody>
+</table>
+<p>参考：<a href="https://www.marktstammdatenregister.de/">MaStR</a>；正式项目中部分阶段可并行，不能以此列表替代法定期限。</p>
+</article><article id="15-cases"><div class="eyebrow">CHAPTER 15</div><h1>五种项目案例</h1><div class="subnav"><a href="#15-cases-s1">案例 A：单柜 125 kW / 261 kWh，400 V</a><a href="#15-cases-s2">案例 B：125 kW 储能 + 100 kW PV，400 V</a><a href="#15-cases-s3">案例 C：2×125 kW，中压工厂</a><a href="#15-cases-s4">案例 D：4×125 kW，中压限馈270 kW</a><a href="#15-cases-s5">案例 E：1 MW / 2 MWh，中压独立储能</a><a href="#15-cases-s6">一眼比较</a></div><p>所有案例是假设，不构成 VNB 批复。最大视在功率及累计方式需按实际设备核实。</p>
+<h2 id="15-cases-s1">案例 A：单柜 125 kW / 261 kWh，400 V</h2>
+<ul>
+<li>4100/4105 基本路径；假设125 kVA，中央 NA-Schutz。</li>
+<li>电网充电125 kW、2024年后新建，核查 §14a、MSB 控制盒/iMSys 方案。</li>
+<li>储能额定≥100 kW，核查 Redispatch；独立 EZA、第三方 EMS、Direktvermarkter 不当然必须。</li>
+</ul>
+<h2 id="15-cases-s2">案例 B：125 kW 储能 + 100 kW PV，400 V</h2>
+<p>累计假设225 kW，合同馈电100 kW。可能进入第一简化证明路径。PV 100 kW、BESS80 kW、负载30 kW，NAP150 kW，需降低净馈电50 kW。协调 PV 与 BESS，另核查 EEG §9、§10b、混合充电计量。</p>
+<h2 id="15-cases-s3">案例 C：2×125 kW，中压工厂</h2>
+<p>20 kV 公共接入，PCS 400 V，累计250 kW、合同馈电250 kW。4110客户设施基本要求，可能采用 NELEV/EAAV 简化证明。通常不属于低压 §14a，核查中压保护、RTU、Redispatch。不能仅因为 PCS 400 V 按纯低压项目设计。</p>
+<h2 id="15-cases-s4">案例 D：4×125 kW，中压限馈270 kW</h2>
+<p>累计500 kW、容量1044 kWh，约定馈电270 kW，取电假设500 kW。符合第二简化路径的初步数值条件，仍需要证书、ÜKES、PAV,E 监控及测试证明。270/500=54%；不代表持续最低放电。</p>
+<h2 id="15-cases-s5">案例 E：1 MW / 2 MWh，中压独立储能</h2>
+<p>超出500 kW简化范围，通常关注常规中压电站级证明；EZA、RTU、独立保护、结算计量、Optimizer、Redispatch。参加调频额外审查 BSP、PQ、通信、SOC 和冗余。</p>
+<h2 id="15-cases-s6">一眼比较</h2>
+<table>
+<thead>
+<tr>
+  <th>功能</th>
+  <th>A</th>
+  <th>B</th>
+  <th>C</th>
+  <th>D</th>
+  <th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>接入</td>
+  <td>LV</td>
+  <td>LV</td>
+  <td>MV</td>
+  <td>MV</td>
+  <td>MV</td>
+</tr>
+<tr>
+  <td>§14a</td>
+  <td>核查</td>
+  <td>核查</td>
+  <td>通常非低压机制</td>
+  <td>同左</td>
+  <td>同左</td>
+</tr>
+<tr>
+  <td>简化证明</td>
+  <td>小型路径</td>
+  <td>第一候选</td>
+  <td>第一候选</td>
+  <td>第二候选</td>
+  <td>超范围</td>
+</tr>
+<tr>
+  <td>EEG 直接营销</td>
+  <td>非默认</td>
+  <td>核查 PV</td>
+  <td>视能源来源</td>
+  <td>非默认</td>
+  <td>非默认</td>
+</tr>
+<tr>
+  <td>Redispatch</td>
+  <td>核查</td>
+  <td>核查</td>
+  <td>核查</td>
+  <td>核查</td>
+  <td>核查</td>
+</tr>
+<tr>
+  <td>PQ</td>
+  <td>参加市场时</td>
+  <td>同左</td>
+  <td>同左</td>
+  <td>同左</td>
+  <td>案例选择参加</td>
+</tr>
+</tbody>
+</table>
+</article><article id="16-interface"><div class="eyebrow">CHAPTER 16</div><h1>产品接口与故障策略</h1><div class="subnav"><a href="#16-interface-s1">接口建议（非法定统一协议）</a><a href="#16-interface-s2">数据字典</a><a href="#16-interface-s3">Fallback（故障备用）</a></div><h2 id="16-interface-s1">接口建议（非法定统一协议）</h2>
+<table>
+<thead>
+<tr>
+  <th>接口</th>
+  <th>推荐协议/方式</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Grid control / External EMS</td>
+  <td>Modbus TCP</td>
+  <td>P/Q 指令、状态</td>
+</tr>
+<tr>
+  <td>Metering</td>
+  <td>Modbus TCP/RTU 等</td>
+  <td>实时测量</td>
+</tr>
+<tr>
+  <td>Safety</td>
+  <td>规定的独立保护回路、DI/DO</td>
+  <td>保护与状态，不能用普通通信代替跳闸</td>
+</tr>
+<tr>
+  <td>FNN</td>
+  <td>EEBUS / DI 等</td>
+  <td>根据 MSB/VNB</td>
+</tr>
+<tr>
+  <td>RTU</td>
+  <td>IEC 60870-5-104 等</td>
+  <td>VNB 指定点表</td>
+</tr>
+<tr>
+  <td>Trading / SCADA</td>
+  <td>API / OPC UA 等</td>
+  <td>商业及监控</td>
+</tr>
+<tr>
+  <td>Internal</td>
+  <td>CAN/Modbus 等</td>
+  <td>BMS/PCS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-interface-s2">数据字典</h2>
+<table>
+<thead>
+<tr>
+  <th>数据点（示例）</th>
+  <th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Control_Mode / Remote_Control_Enable</td>
+  <td>授权控制模式</td>
+</tr>
+<tr>
+  <td>Active_Power_Request / Reactive_Power_Request</td>
+  <td>目标值，注明位置、符号</td>
+</tr>
+<tr>
+  <td>Grid_Import_Limit / Grid_Export_Limit</td>
+  <td>NAP 网侧约束</td>
+</tr>
+<tr>
+  <td>Charge_Power_Limit / Discharge_Power_Limit</td>
+  <td>设备侧约束</td>
+</tr>
+<tr>
+  <td>Available_Charge_Power / Available_Discharge_Power</td>
+  <td>实时可用功率</td>
+</tr>
+<tr>
+  <td>Available_Charge_Energy / Available_Discharge_Energy</td>
+  <td>实时可用能量</td>
+</tr>
+<tr>
+  <td>Actual_P / Actual_Q / SOC / SOH</td>
+  <td>实际状态</td>
+</tr>
+<tr>
+  <td>Final_P_Setpoint / Final_Q_Setpoint</td>
+  <td>最终执行值</td>
+</tr>
+<tr>
+  <td>Active_Controller / Curtailment_Reason</td>
+  <td>指令来源、受限原因</td>
+</tr>
+<tr>
+  <td>Redispatch_Active / FNN_Control_Active</td>
+  <td>法定控制状态</td>
+</tr>
+<tr>
+  <td>Market_P_Request / Reserved_FCR_Power</td>
+  <td>市场目标和预留</td>
+</tr>
+<tr>
+  <td>Heartbeat / Timestamp / Setpoint_Valid</td>
+  <td>心跳与有效性</td>
+</tr>
+<tr>
+  <td>Protection_Trip / Breaker_Position / Alarm</td>
+  <td>保护状态和告警</td>
+</tr>
+</tbody>
+</table>
+<p>寄存器还需要地址、类型、字节序、缩放、单位、符号、测量位置、读写权、刷新、有效期及超时动作。Modbus R/W 不天然提供写权限隔离。网络分区、访问控制、审计和远程升级权限必须明确。</p>
+<h2 id="16-interface-s3">Fallback（故障备用）</h2>
+<table>
+<thead>
+<tr>
+  <th>故障</th>
+  <th>设计原则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>市场平台/第三方 EMS 离线</td>
+  <td>保留有效电网约束，执行约定备用策略</td>
+</tr>
+<tr>
+  <td>EZA 或 NAP 测量丢失</td>
+  <td>按认证及 VNB 方案处理，避免不受控馈电</td>
+</tr>
+<tr>
+  <td>FNN 断链</td>
+  <td>按有效期和规定故障行为处理</td>
+</tr>
+<tr>
+  <td>PCS/BMS 故障</td>
+  <td>本地安全约束、降额或停机</td>
+</tr>
+<tr>
+  <td>NA/ÜKES 跳闸</td>
+  <td>独立切断，按许可恢复</td>
+</tr>
+<tr>
+  <td>通信恢复</td>
+  <td>验证状态、控制权和指令有效性</td>
+</tr>
+</tbody>
+</table>
+<p>不能一律保持最后值或一律设0；应定义时限、备用值、检测、恢复及测试。</p>
+</article><article id="17-checklist"><div class="eyebrow">CHAPTER 17</div><h1>工程检查清单与易错点</h1><div class="subnav"><a href="#17-checklist-s1">项目前期检查（可直接复制）</a><a href="#17-checklist-s2">外部设备选型速查</a><a href="#17-checklist-s3">常见误区</a></div><h2 id="17-checklist-s1">项目前期检查（可直接复制）</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>VNB、公共电网电压、NAP、产权及计量边界</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>TAB、标准版本、申请及投运日期</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>设备数量、最大 P/S、充放电能力、容量、既有 PV/CHP</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>PAV,E、PAV,B、零馈电、负荷及 EV/热泵</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>NA-Schutz/ÜKES、开关、PAV,E 监控及保护回路</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>EZA、第三方 EMS、FNN/SMGW、RTU、NAP Meter 的功能及型号</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>4105/4110/NELEV/EAAV 证明路径、ZEREZ ID、软件版本</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>§14a、EEG §9/§10b、Redispatch、MaStR、计量及市场角色</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>调度优先权、最终写入设备、功率方向、指令有效期、故障恢复</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>FAT/SAT、证书、点表、网络安全、运维与更新责任</li>
+</ul>
+<h2 id="17-checklist-s2">外部设备选型速查</h2>
+<table>
+<thead>
+<tr>
+  <th>设备</th>
+  <th>LV 4105</th>
+  <th>MV 4110</th>
+  <th>通常责任方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NA-Schutz / ÜKES</td>
+  <td>&gt;30 kVA 等条件</td>
+  <td>中压保护方案</td>
+  <td>EPC/设计方</td>
+</tr>
+<tr>
+  <td>Kuppelschalter / 保护开关</td>
+  <td>按方案</td>
+  <td>按方案</td>
+  <td>EPC</td>
+</tr>
+<tr>
+  <td>EZA-Regler</td>
+  <td>条件性</td>
+  <td>常见</td>
+  <td>EPC/控制器厂家</td>
+</tr>
+<tr>
+  <td>FNN Steuerbox</td>
+  <td>按规定和部署</td>
+  <td>不默认</td>
+  <td>MSB/VNB</td>
+</tr>
+<tr>
+  <td>SMGW</td>
+  <td>条件性</td>
+  <td>条件性</td>
+  <td>MSB</td>
+</tr>
+<tr>
+  <td>RTU</td>
+  <td>按 TAB</td>
+  <td>常见</td>
+  <td>VNB/EPC</td>
+</tr>
+<tr>
+  <td>PAV,E 监控</td>
+  <td>按条件</td>
+  <td>按条件</td>
+  <td>EPC</td>
+</tr>
+<tr>
+  <td>NAP Meter / CT/VT</td>
+  <td>控制测量需求</td>
+  <td>控制测量需求</td>
+  <td>EPC</td>
+</tr>
+<tr>
+  <td>法定结算计量</td>
+  <td>需要适用计量</td>
+  <td>同左</td>
+  <td>MSB</td>
+</tr>
+<tr>
+  <td>第三方 EMS</td>
+  <td>可选</td>
+  <td>可选</td>
+  <td>客户/EPC</td>
+</tr>
+<tr>
+  <td>Trading Gateway</td>
+  <td>合同/法规</td>
+  <td>同左</td>
+  <td>交易商</td>
+</tr>
+<tr>
+  <td>Redispatch 功能</td>
+  <td>适用时</td>
+  <td>适用时</td>
+  <td>运营方/EIV/VNB</td>
+</tr>
+<tr>
+  <td>Regelenergie 接口</td>
+  <td>参与市场时</td>
+  <td>同左</td>
+  <td>BSP</td>
+</tr>
+<tr>
+  <td>防火墙/交换机/UPS</td>
+  <td>按设计</td>
+  <td>按设计</td>
+  <td>EPC</td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-checklist-s3">常见误区</h2>
+<p>400 V PCS 不代表公共低压；135 kW 不是唯一分界；500限到270不改变安装功率；30是 kVA；FNN不是保护；RTU不是闭环；CE不等于并网；ZEREZ不是运行许可；零馈电不等于离网；§14a不是强制放电；市场网关不是法定必装盒子；P(f)不等于FCR资格；Modbus兼容不等于控制兼容。</p>
+</article><article id="18-glossary"><div class="eyebrow">CHAPTER 18</div><h1>中英德术语及自测</h1><div class="subnav"><a href="#18-glossary-s1">术语词典</a><a href="#18-glossary-s2">14 天学习路线</a><a href="#18-glossary-s3">自测（答案见下方）</a></div><h2 id="18-glossary-s1">术语词典</h2>
+<table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>Deutsch / 缩写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>并网点</td>
+  <td>Grid connection point</td>
+  <td>Netzanschlusspunkt / NAP</td>
+</tr>
+<tr>
+  <td>公共连接点</td>
+  <td>Grid interconnection point</td>
+  <td>Netzverknüpfungspunkt</td>
+</tr>
+<tr>
+  <td>有功/无功/视在功率</td>
+  <td>Active/reactive/apparent power</td>
+  <td>Wirkleistung/Blindleistung/Scheinleistung</td>
+</tr>
+<tr>
+  <td>取电/馈电</td>
+  <td>Grid import/export</td>
+  <td>Netzbezug/Netzeinspeisung</td>
+</tr>
+<tr>
+  <td>约定馈电/取电功率</td>
+  <td>Agreed export/import</td>
+  <td>PAV,E / PAV,B</td>
+</tr>
+<tr>
+  <td>零馈电</td>
+  <td>Zero export</td>
+  <td>Nulleinspeisung</td>
+</tr>
+<tr>
+  <td>解列保护</td>
+  <td>Decoupling protection</td>
+  <td>Entkupplungsschutz / ÜKES</td>
+</tr>
+<tr>
+  <td>电网及设备保护</td>
+  <td>Grid and plant protection</td>
+  <td>NA-Schutz</td>
+</tr>
+<tr>
+  <td>并网切断开关</td>
+  <td>Coupling switch</td>
+  <td>Kuppelschalter</td>
+</tr>
+<tr>
+  <td>电站控制器</td>
+  <td>PPC</td>
+  <td>EZA-Regler</td>
+</tr>
+<tr>
+  <td>发电单元/设施</td>
+  <td>Unit/plant</td>
+  <td>EZE/EZA</td>
+</tr>
+<tr>
+  <td>能源管理系统</td>
+  <td>EMS</td>
+  <td>Energiemanagementsystem</td>
+</tr>
+<tr>
+  <td>远动</td>
+  <td>Telecontrol</td>
+  <td>Fernwirktechnik / RTU</td>
+</tr>
+<tr>
+  <td>实际值/设定值</td>
+  <td>Actual/setpoint</td>
+  <td>Istwert/Sollwert</td>
+</tr>
+<tr>
+  <td>开环/闭环控制</td>
+  <td>Open/closed-loop</td>
+  <td>Steuerung/Regelung</td>
+</tr>
+<tr>
+  <td>备用值</td>
+  <td>Fallback value</td>
+  <td>Ersatzwert</td>
+</tr>
+<tr>
+  <td>智能计量系统</td>
+  <td>Intelligent metering system</td>
+  <td>iMSys</td>
+</tr>
+<tr>
+  <td>控制盒</td>
+  <td>Control box</td>
+  <td>Steuerbox</td>
+</tr>
+<tr>
+  <td>计量点运营方</td>
+  <td>Metering point operator</td>
+  <td>MSB</td>
+</tr>
+<tr>
+  <td>电网运营商</td>
+  <td>DSO/TSO</td>
+  <td>VNB/ÜNB</td>
+</tr>
+<tr>
+  <td>直接营销商</td>
+  <td>Direct marketer</td>
+  <td>Direktvermarkter</td>
+</tr>
+<tr>
+  <td>储能优化商</td>
+  <td>BESS optimizer</td>
+  <td>Speicheroptimierer</td>
+</tr>
+<tr>
+  <td>虚拟电厂</td>
+  <td>VPP</td>
+  <td>Virtuelles Kraftwerk</td>
+</tr>
+<tr>
+  <td>平衡组</td>
+  <td>Balancing group</td>
+  <td>Bilanzkreis</td>
+</tr>
+<tr>
+  <td>再调度</td>
+  <td>Redispatch</td>
+  <td>Redispatch</td>
+</tr>
+<tr>
+  <td>平衡服务</td>
+  <td>Balancing services</td>
+  <td>Regelenergie/Regelreserve</td>
+</tr>
+<tr>
+  <td>电网接入规则/条件</td>
+  <td>Technical connection rules/conditions</td>
+  <td>TAR/TAB</td>
+</tr>
+<tr>
+  <td>单元/组件/电站证书</td>
+  <td>Unit/component/plant certificate</td>
+  <td>Einheiten-/Komponenten-/Anlagenzertifikat</td>
+</tr>
+<tr>
+  <td>预资格</td>
+  <td>Prequalification</td>
+  <td>Präqualifikation / PQ</td>
+</tr>
+<tr>
+  <td>一次图/保护方案/计量方案</td>
+  <td>SLD/protection/metering concept</td>
+  <td>Einlinienschaltbild/Schutzkonzept/Messkonzept</td>
+</tr>
+</tbody>
+</table>
+<h2 id="18-glossary-s2">14 天学习路线</h2>
+<p>第1–3天：功率、电网、机柜。第4–7天：法律、4105、4110、NELEV/EAAV。第8–10天：保护、EZA、计量及 §14a。第11–12天：市场、Redispatch、拓扑。第13–14天：认证、项目案例、接口及自测。</p>
+<h2 id="18-glossary-s3">自测（答案见下方）</h2>
+<ol>
+<li>261 kWh 和 125 kW 分别代表什么？</li>
+<li>400 V PCS 接在20 kV客户站内首先按何种接入条件判断？</li>
+<li>中央 NA-Schutz 门槛单位是什么？</li>
+<li>4×125 kW 限馈270 kW 的安装功率？</li>
+<li>PV80、BESS60、负载100 kW 时 NAP 为多少？</li>
+<li>§14a 能否要求储能向网放电？</li>
+<li>Direktvermarkter 能否覆盖 VNB 法定控制？</li>
+<li>两个控制器无协调写同一寄存器是否合理？</li>
+<li>PCS 有证书是否证明整站合规？</li>
+<li>具备 P(f) 是否等于 FCR 市场资格？</li>
+</ol>
+<p>答案：1. 容量/有功功率；2. 中压设施，进一步查简化路径；3. kVA；4. 500 kW；5. 馈电40 kW；6. 不能依据该低压取电机制强制放电；7. 不能；8. 不合理；9. 否；10. 否。</p>
+</article><article id="19-sources"><div class="eyebrow">CHAPTER 19</div><h1>法规索引与维护记录</h1><div class="subnav"><a href="#19-sources-s1">官方入口（优先原文）</a><a href="#19-sources-s2">维护方式</a></div><h2 id="19-sources-s1">官方入口（优先原文）</h2>
+<table>
+<thead>
+<tr>
+  <th>主题</th>
+  <th>原始来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>4105 新版、FAQ、过渡</td>
+  <td><a href="https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/erzeugungsanlagen-am-niederspannungsnetz-vde-ar-n-4105-2018">VDE FNN 4105</a></td>
+</tr>
+<tr>
+  <td>4110 新版</td>
+  <td><a href="https://www.vde.com/de/fnn/themen/tar/tar-mittelspannung-vde-ar-n-4110/tar-mittelspannung-vde-ar-n4110">VDE FNN 4110</a></td>
+</tr>
+<tr>
+  <td>VDE 规则目录</td>
+  <td><a href="https://www.vde.com/de/fnn/dokumente/alle-vde-anwendungsregeln">VDE FNN</a></td>
+</tr>
+<tr>
+  <td>再调度</td>
+  <td><a href="https://www.gesetze-im-internet.de/enwg_2005/__13a.html">EnWG §13a</a> / <a href="https://www.gesetze-im-internet.de/enwg_2005/__14.html">§14</a></td>
+</tr>
+<tr>
+  <td>可控用电</td>
+  <td><a href="https://www.gesetze-im-internet.de/enwg_2005/__14a.html">EnWG §14a</a> / <a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html">BNetzA FAQ</a></td>
+</tr>
+<tr>
+  <td>技术安全</td>
+  <td><a href="https://www.gesetze-im-internet.de/enwg_2005/__49.html">EnWG §49</a></td>
+</tr>
+<tr>
+  <td>发电控制/直接营销/储能电量</td>
+  <td><a href="https://www.gesetze-im-internet.de/eeg_2014/__9.html">EEG §9</a> / <a href="https://www.gesetze-im-internet.de/eeg_2014/__10b.html">§10b</a> / <a href="https://www.gesetze-im-internet.de/eeg_2014/__19.html">§19</a></td>
+</tr>
+<tr>
+  <td>智能计量</td>
+  <td><a href="https://www.gesetze-im-internet.de/messbg/__29.html">MsbG §29</a> / <a href="https://www.gesetze-im-internet.de/messbg/__45.html">§45</a></td>
+</tr>
+<tr>
+  <td>认证证明</td>
+  <td><a href="https://www.gesetze-im-internet.de/nelev/__2.html">NELEV §2</a></td>
+</tr>
+<tr>
+  <td>简化技术条件</td>
+  <td><a href="https://www.gesetze-im-internet.de/eaav/__2.html">EAAV §2</a> / <a href="https://www.gesetze-im-internet.de/eaav/__3.html">§3</a></td>
+</tr>
+<tr>
+  <td>设备证书</td>
+  <td><a href="https://www.zerez.net/">ZEREZ</a></td>
+</tr>
+<tr>
+  <td>市场主数据</td>
+  <td><a href="https://www.marktstammdatenregister.de/">MaStR</a></td>
+</tr>
+<tr>
+  <td>平衡服务</td>
+  <td><a href="https://www.regelleistung.net/">Regelleistung.net</a></td>
+</tr>
+<tr>
+  <td>MiSpeL、Redispatch监管决定</td>
+  <td><a href="https://www.bundesnetzagentur.de/">BNetzA</a>（搜索当前决定与实施时间）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="19-sources-s2">维护方式</h2>
+<p>每次法规更新记录旧值、新值、适用对象、公布/生效/过渡日期、来源及影响章节。不得把草案作为生效规则。对于未能取得完整标准原文的技术细节，应记录待确认事项，不填造整定值或证书结论。</p>
+<p>2026-12-14：基于对话教材整理；复核官方 4105/4110 版本、NELEV §2、EAAV 54% 条件、EEG §10b、EnWG §13a、MsbG §29 与 §14a FAQ。其他细节沿用教学概要，需项目级复核。</p>
+</article></main><script>const q=document.querySelector('#q'), results=document.querySelector('#results'), all=[...document.querySelectorAll('article')], count=document.querySelector('#count');const idx=all.flatMap(a=>{let chunks=[],current={id:a.id,title:a.querySelector('h1').innerText,text:''};for(const e of a.children){if(e.tagName==='H2'){chunks.push(current);current={id:e.id,title:e.innerText,text:''}}else if(!e.matches('.subnav,.eyebrow'))current.text+=' '+e.innerText;}chunks.push(current);return chunks.map(c=>({...c,chapter:a.querySelector('h1').innerText}));});function search(){let query=q.value.trim().toLowerCase();results.replaceChildren();if(!query){results.hidden=true;all.forEach(a=>a.hidden=false);count.textContent='19 sections';return}const terms=query.split(/\s+/);let hits=idx.filter(c=>terms.every(t=>(c.title+' '+c.chapter+' '+c.text).toLowerCase().includes(t)));results.hidden=false;all.forEach(a=>a.hidden=true);count.textContent=hits.length+' matches';const h=document.createElement('h2');h.textContent='搜索结果 · '+hits.length+' 个小节';results.append(h);for(const c of hits){const div=document.createElement('div');div.className='result';const a=document.createElement('a');a.href='#'+c.id;a.textContent=c.chapter+' / '+c.title;a.onclick=()=>{q.value='';search();};const p=document.createElement('p');let i=c.text.toLowerCase().indexOf(terms[0]);let start=Math.max(0,i-35);p.textContent=(start?'…':'')+c.text.slice(start,start+180)+'…';div.append(a,p);results.append(div);}if(!hits.length){const p=document.createElement('p');p.textContent='没有找到结果。试试 4105、§14a、NA-Schutz 或 270 kW。';results.append(p);}}q.addEventListener('input',search);document.querySelector('#theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'};document.querySelector('#navtoggle').onclick=()=>document.querySelector('aside').classList.toggle('open');document.querySelectorAll('aside a,.quick a').forEach(a=>a.onclick=()=>{q.value='';search();document.querySelector('aside').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';search()}if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});</script></body></html>
